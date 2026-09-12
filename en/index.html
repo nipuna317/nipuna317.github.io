@@ -1,18 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Paper Rank System - English</title>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Paper Rank System — Official Website</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white}.nav{padding:20px;text-align:right}.nav a{color:white;text-decoration:none;background:#2563eb;padding:10px 16px;border-radius:8px}.hero{text-align:center;padding:70px 20px}.logo{font-size:65px}h1{font-size:44px;margin:15px 0}.lead{color:#cbd5e1;font-size:20px}.section{max-width:900px;margin:30px auto;padding:30px}.cards{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}.card{background:#1e293b;padding:22px;border-radius:14px;flex:1;min-width:220px}.card h3{margin-top:0}footer{text-align:center;padding:30px;color:#94a3b8}@media(max-width:600px){h1{font-size:32px}}
-</style></head>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#050816;color:#eef2ff;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:auto;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.28;z-index:-2}
+body:before{width:320px;height:320px;background:#6847ff;top:-100px;left:-80px}
+body:after{width:360px;height:360px;background:#1e73ff;right:-120px;bottom:-120px}
+.bg{position:fixed;inset:0;z-index:-3;overflow:hidden;background:
+radial-gradient(circle at 20% 20%,rgba(89,70,255,.12),transparent 28%),
+radial-gradient(circle at 80% 70%,rgba(38,120,255,.10),transparent 30%),
+#050816}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(115,130,180,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(115,130,180,.06) 1px,transparent 1px);background-size:42px 42px;animation:gridmove 18s linear infinite}
+@keyframes gridmove{to{background-position:42px 42px}}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.5;animation:float 9s ease-in-out infinite}
+.o1{width:9px;height:9px;background:#6f8cff;left:8%;top:18%}.o2{width:7px;height:7px;background:#9a78ff;left:78%;top:24%;animation-delay:2s}.o3{width:8px;height:8px;background:#4d9dff;left:66%;top:72%;animation-delay:4s}.o4{width:6px;height:6px;background:#8d7bff;left:20%;top:78%;animation-delay:1s}
+@keyframes float{50%{transform:translateY(-24px) translateX(18px);opacity:.9}}
+.container{width:min(1120px,92%);margin:auto}
+.nav{position:sticky;top:0;z-index:20;background:rgba(5,8,22,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(130,145,190,.14)}
+.navin{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.2px}.brand span{font-size:26px}
+.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{color:#cbd5f5;text-decoration:none;font-size:14px}.navlinks a:hover{color:white}
+.lang{border:1px solid #344266;border-radius:999px;padding:9px 14px;background:#11182d;color:white;text-decoration:none;font-size:13px}
+.hero{padding:105px 0 90px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.badge{display:inline-flex;padding:8px 13px;border:1px solid rgba(119,135,255,.35);border-radius:999px;background:rgba(89,71,255,.10);color:#aebcff;font-size:12px;font-weight:700;letter-spacing:1px}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:20px 0 18px;letter-spacing:-2px}
+.gradient{background:linear-gradient(100deg,#fff,#b9c3ff,#8b73ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;line-height:1.7;color:#aeb8d5;max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 19px;border-radius:11px;text-decoration:none;font-weight:750;font-size:14px}.primary{background:linear-gradient(135deg,#6e55ff,#4b72ff);color:white;box-shadow:0 12px 35px rgba(76,91,255,.25)}.secondary{border:1px solid #354260;background:#11182b;color:#e8edff}
+.hero-card{border:1px solid #344263;border-radius:22px;background:rgba(14,21,40,.78);padding:12px;box-shadow:0 25px 80px rgba(0,0,0,.38);transform:rotate(1deg);animation:cardfloat 6s ease-in-out infinite}
+.hero-card img{display:block;width:100%;border-radius:14px}
+@keyframes cardfloat{50%{transform:rotate(-1deg) translateY(-7px)}}
+.section{padding:75px 0}.section-head{text-align:center;margin-bottom:38px}.eyebrow{color:#8195ff;font-size:12px;font-weight:800;letter-spacing:1.5px}.section h2{font-size:38px;margin:10px 0}.section-head p{color:#9da9c7}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:rgba(13,20,37,.75);border:1px solid #263451;border-radius:18px;padding:24px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#5064b0}.icon{font-size:27px}.card h3{margin:15px 0 8px}.card p{color:#9ba7c4;line-height:1.65;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:26px;border-radius:18px;background:linear-gradient(145deg,rgba(24,32,56,.82),rgba(9,14,28,.82));border:1px solid #2b3958}.num{font-size:12px;color:#8fa1ff;font-weight:800}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px}.shot{background:#0b1222;border:1px solid #2c3b5b;padding:10px;border-radius:18px}.shot img{width:100%;display:block;border-radius:11px}.shot p{margin:14px 4px 4px;color:#aeb8d5}
+.cta{padding:65px 30px;text-align:center;border:1px solid #35466d;border-radius:25px;background:radial-gradient(circle at 50% 0,rgba(91,73,255,.22),transparent 55%),rgba(14,21,40,.8)}
+footer{padding:35px 0;color:#7583a5;text-align:center;border-top:1px solid rgba(130,145,190,.12);font-size:13px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:70px}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}h1{letter-spacing:-1px}.hero{padding-bottom:50px}.section{padding:55px 0}}
+</style>
+</head>
 <body>
-<div class="nav"><a href="../si/index.html">🇱🇰 සිංහල</a></div>
-<section class="hero"><div class="logo">📊</div><h1>Paper Rank System</h1><p class="lead">LAN-based exam marks entry and ranking system</p></section>
-<section class="section"><h2>Features</h2><div class="cards">
-<div class="card"><h3>🌐 Local Network</h3><p>Enter marks from phones and computers connected to the same Wi-Fi or LAN.</p></div>
-<div class="card"><h3>📚 Multiple Subjects</h3><p>Manage marks for multiple subjects in one system.</p></div>
-<div class="card"><h3>🏆 Automatic Ranking</h3><p>Automatically calculate totals and generate the overall ranking.</p></div>
-<div class="card"><h3>📊 Excel Export</h3><p>Export the final rank list as an Excel file.</p></div>
-</div></section>
-<section class="section"><h2>How It Works</h2><p>Run Paper Rank System on the host computer and start the local web server. Other devices on the same network can open the host IP address in a browser and enter marks.</p></section>
+<div class="bg"><div class="grid"></div><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i></div>
+<nav class="nav"><div class="container navin">
+<div class="brand"><span>📊</span> Paper Rank System</div>
+<div class="navlinks"><a href="#features">Powerful Features</a><a href="#screenshots">Application Screenshots</a><a href="#how">How It Works</a><a class="lang" href="../si/index.html">🇱🇰 සිංහල</a></div>
+</div></nav>
+<main>
+<section class="container hero">
+<div>
+<div class="badge">LOCAL EXAM MARK MANAGEMENT</div>
+<h1><span class="gradient">Paper Rank System</span></h1>
+<p class="lead">LAN-based exam marks entry and ranking system. Fast, simple and designed for local exam mark entry.</p>
+<div class="actions">
+<a class="btn primary" href="#download">⬇️ Download</a>
+<a class="btn secondary" href="https://github.com/YOUR-USERNAME/paper-rank-system" target="_blank">💻 Source Code</a>
+<a class="btn secondary" href="https://wa.me/94XXXXXXXXX" target="_blank">📱 WhatsApp Contact</a>
+</div>
+</div>
+<div class="hero-card"><img src="../images/host-dashboard.png" alt="Paper Rank System"></div>
+</section>
+
+<section class="section container" id="features">
+<div class="section-head"><div class="eyebrow">FEATURES</div><h2>Powerful Features</h2><p>Everything you need for simple local exam mark management.</p></div>
+<div class="cards"><article class="card"><div class="icon">🌐</div><h3>Local Network</h3><p>Enter marks from phones and computers on the same local network.</p></article><article class="card"><div class="icon">📚</div><h3>Multiple Subjects</h3><p>Manage multiple subjects in a single system.</p></article><article class="card"><div class="icon">🏆</div><h3>Automatic Ranking</h3><p>Automatically calculate totals and generate the overall ranking.</p></article><article class="card"><div class="icon">📊</div><h3>Excel Export</h3><p>Export the final rank list as an Excel file.</p></article></div>
+</section>
+
+<section class="section container" id="screenshots">
+<div class="section-head"><div class="eyebrow">APP PREVIEW</div><h2>Application Screenshots</h2><p>A preview of the actual Paper Rank System interface.</p></div>
+<div class="gallery">
+    <div class="shot"><img src="../images/host-dashboard.png" alt="Paper Rank System Host Dashboard"><p>🖥️ Host Dashboard</p></div>
+    <div class="shot"><img src="../images/web-interface.png" alt="Paper Rank System Web Interface"><p>🌐 Web Mark Entry</p></div>
+    </div>
+</section>
+
+<section class="section container" id="how">
+<div class="section-head"><div class="eyebrow">WORKFLOW</div><h2>How It Works</h2></div>
+<div class="steps"><article class="step"><div class="num">01</div><h3>Host එක ආරම්භ කරන්න</h3><p>Run the application on the host computer and start the local server.</p></article><article class="step"><div class="num">02</div><h3>Network එකට connect වෙන්න</h3><p>Connect phones and PCs to the same Wi-Fi or LAN.</p></article><article class="step"><div class="num">03</div><h3>ලකුණු ඇතුළත් කරන්න</h3><p>Open the system in a browser and save student marks.</p></article></div>
+</section>
+
+<section class="section container" id="download">
+<div class="cta">
+<div class="eyebrow">PAPER RANK SYSTEM</div>
+<h2>Make exam mark management easier</h2><p class="lead" style="margin:auto">Enter marks, manage subjects and generate rankings through a simple local network system.</p>
+<div class="actions" style="justify-content:center">
+<a class="btn primary" href="#download">⬇️ Download</a>
+<a class="btn secondary" href="https://github.com/YOUR-USERNAME/paper-rank-system" target="_blank">💻 GitHub Source</a>
+</div>
+</div>
+</section>
+</main>
 <footer>© 2026 Paper Rank System · Powered by Nipuna</footer>
-</body></html>
+</body>
+</html>
