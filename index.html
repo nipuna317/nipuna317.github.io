@@ -416,6 +416,17 @@ body::before {
   0%, 100% { opacity: 0.65; }
   50% { opacity: 1; }
 }
+
+/* December-Special subscription card */
+.subscription-section{margin:28px 0 10px}
+.subscription-card{border:1px solid rgba(20,255,56,.32);background:rgba(6,31,15,.72);border-radius:20px;padding:22px;box-shadow:0 0 28px rgba(20,255,56,.08);animation:cardEntrance .6s ease both}
+.subscription-card h2{margin:8px 0 6px;font-size:1.35rem}
+.subscription-card .sub-label{color:var(--text-muted);font-size:.88rem}
+.subscription-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.subscription-stat{border:1px solid rgba(20,255,56,.18);border-radius:12px;padding:12px;background:rgba(0,0,0,.18)}
+.subscription-stat strong{display:block;color:var(--neon-green);font-size:1.05rem;margin-top:4px}
+.subscription-state{margin-top:12px;color:var(--text-muted);font-size:.88rem}
+
 </style>
 </head>
 <body>
@@ -445,6 +456,21 @@ body::before {
 
   <section class="grid" id="packages">
     <div class="notice loading-box">⏳ Loading configurations from JSON API…</div>
+  </section>
+
+  <section class="subscription-section" aria-labelledby="subscription-title">
+    <article class="subscription-card">
+      <div class="top"><span class="emoji">🛡️</span><span class="tag">SUBSCRIPTION</span></div>
+      <h2 id="subscription-title">December-Special</h2>
+      <p class="sub-label">Singapore 🇸🇬 · 4 vCPU · 2.4 GHz · 8 GB RAM</p>
+      <div class="subscription-stats" id="subscription-stats">
+        <div class="subscription-stat"><span class="sub-label">Download</span><strong>Loading…</strong></div>
+        <div class="subscription-stat"><span class="sub-label">Upload</span><strong>Loading…</strong></div>
+        <div class="subscription-stat"><span class="sub-label">Used</span><strong>Loading…</strong></div>
+        <div class="subscription-stat"><span class="sub-label">Status</span><strong>Loading…</strong></div>
+      </div>
+      <p class="subscription-state" id="subscription-state" aria-live="polite">Fetching subscription information…</p>
+    </article>
   </section>
 
   <footer class="footer">
@@ -548,6 +574,35 @@ fetch(API_URL, { cache: 'no-store' })
     document.getElementById('packages').innerHTML = '<div class="notice">Could not load configs.json. Check that index.html and configs.json are uploaded to the same folder and served over HTTPS.</div>';
     console.error(error);
   });
+
+
+
+// Public subscription information card. Deliberately never render connection links.
+(async function loadSubscriptionInfo(){
+  const SUBSCRIPTION_URL = 'https://moxievpn.dpdns.org:1990/tmsl6l8pe17qu71d/x1mmpws5qtp7kzo4';
+  const stats = document.getElementById('subscription-stats');
+  const state = document.getElementById('subscription-state');
+  const escSub = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  try {
+    const response = await fetch(SUBSCRIPTION_URL, {cache:'no-store'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const html = await response.text();
+    const match = html.match(/window\.__SUB_PAGE_DATA__\s*=\s*(\{[\s\S]*?\})\s*;/);
+    if (!match) throw new Error('Subscription data was not found in the page');
+    const data = JSON.parse(match[1]);
+    const values = [
+      ['Download', data.download || '—'],
+      ['Upload', data.upload || '—'],
+      ['Used', data.used || '—'],
+      ['Status', data.enabled ? 'Active' : 'Inactive']
+    ];
+    stats.innerHTML = values.map(([label,value]) => `<div class="subscription-stat"><span class="sub-label">${escSub(label)}</span><strong>${escSub(value)}</strong></div>`).join('');
+    state.textContent = data.expire ? 'Subscription expiry information is available from the provider.' : 'Subscription information updated from server.';
+  } catch (error) {
+    state.textContent = 'Could not load live subscription data. The VPS may need to allow CORS for this GitHub Pages site.';
+    console.error('Subscription info fetch failed:', error);
+  }
+})();
 
 /* Interactive Neon Particle Background */
 (function initParticles() {
